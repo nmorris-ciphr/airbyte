@@ -89,6 +89,7 @@ internal class SnowflakeDirectLoadDatabaseInitialStatusGathererTest {
                 sqlGenerator,
                 configuration,
                 mockk<SnowflakeColumnManager>(relaxed = true),
+                metaColumnRepairEnabled = false,
             )
     }
 
