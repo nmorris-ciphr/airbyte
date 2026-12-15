@@ -1460,7 +1460,10 @@ internal class SnowflakeAirbyteClientTest {
         return mockk(relaxed = true) {
             every { next() } answers { index.incrementAndGet() < rows.size }
             every { getString("name") } answers { rows[index.get()].key }
-            every { getString("type") } answers { rows[index.get()].value.type }
+            every { getString("type") } answers {
+                val type = rows[index.get()].value.type
+                if (type == "NUMBER") "NUMBER(38,0)" else type
+            }
             every { getString("null?") } answers
                 {
                     if (rows[index.get()].value.nullable) "Y" else "N"
