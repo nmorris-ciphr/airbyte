@@ -59,9 +59,6 @@ class SnowflakeWriter(
 
     override suspend fun teardown(hadFailure: Boolean) {
         snowflakeS3Copy.close()
-    }
-
-    override suspend fun teardown(hadFailure: Boolean) {
         log.info {
             "Snowflake metadata summary: " +
                 "schemaChecksSkipped=${snowflakeClient.schemaCheckSkipCount.get()}"
