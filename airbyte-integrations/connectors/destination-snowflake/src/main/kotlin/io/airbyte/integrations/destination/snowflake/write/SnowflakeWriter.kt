@@ -26,7 +26,10 @@ import io.airbyte.integrations.destination.snowflake.copy.SnowflakeCopyStreamLoa
 import io.airbyte.integrations.destination.snowflake.copy.SnowflakeS3Copy
 import io.airbyte.integrations.destination.snowflake.spec.SnowflakeConfiguration
 import io.airbyte.integrations.destination.snowflake.sql.escapeJsonIdentifier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import jakarta.inject.Singleton
+
+private val log = KotlinLogging.logger {}
 
 @Singleton
 class SnowflakeWriter(
@@ -56,6 +59,13 @@ class SnowflakeWriter(
 
     override suspend fun teardown(hadFailure: Boolean) {
         snowflakeS3Copy.close()
+    }
+
+    override suspend fun teardown(hadFailure: Boolean) {
+        log.info {
+            "Snowflake metadata summary: " +
+                "schemaChecksSkipped=${snowflakeClient.schemaCheckSkipCount.get()}"
+        }
     }
 
     override fun createStreamLoader(stream: DestinationStream): StreamLoader {
