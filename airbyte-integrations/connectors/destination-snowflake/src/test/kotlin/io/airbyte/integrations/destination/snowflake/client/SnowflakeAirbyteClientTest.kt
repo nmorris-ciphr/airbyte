@@ -1532,7 +1532,7 @@ internal class SnowflakeAirbyteClientTest {
             client.ensureSchemaMatches(stream, fpFinalTable, mapping)
         }
 
-        assertEquals(listOf("DESCRIBE NS.USERS", "COMMENT USERS $expected"), db.executed.toList())
+        assertEquals(listOf("STAGE USERS", "DESCRIBE NS.USERS", "COMMENT USERS $expected"), db.executed.toList())
         assertEquals(expected, client.lastBatchComments[fpFinalTable])
         assertEquals(0L, client.schemaCheckSkipCount.get())
     }
@@ -1551,7 +1551,7 @@ internal class SnowflakeAirbyteClientTest {
             client.ensureSchemaMatches(stream, fpFinalTable, mapping)
         }
 
-        assertEquals(listOf("DESCRIBE NS.USERS", "COMMENT USERS $expected"), db.executed.toList())
+        assertEquals(listOf("STAGE USERS", "DESCRIBE NS.USERS", "COMMENT USERS $expected"), db.executed.toList())
         assertEquals(expected, client.lastBatchComments[fpFinalTable])
         assertEquals(0L, client.schemaCheckSkipCount.get())
     }
@@ -1612,7 +1612,7 @@ internal class SnowflakeAirbyteClientTest {
             client.ensureSchemaMatches(stream, fpTempTable, mapping)
         }
 
-        assertEquals(listOf("DESCRIBE airbyte_internal.NSUSERSdeadbeef"), db.executed.toList())
+        assertEquals(listOf("STAGE NSUSERSdeadbeef", "DESCRIBE airbyte_internal.NSUSERSdeadbeef"), db.executed.toList())
         assertEquals(0L, client.schemaCheckSkipCount.get())
     }
 
@@ -1786,6 +1786,7 @@ internal class SnowflakeAirbyteClientTest {
 
         assertEquals(
             listOf(
+                "STAGE USERS",
                 "DESCRIBE NS.USERS",
                 "ALTER ADD EMAIL",
                 "COMMENT USERS ${fingerprintOf(newColumns)}",
